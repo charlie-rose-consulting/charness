@@ -1,0 +1,95 @@
+# Charness
+
+Charness is a free starter setup for Claude Code. I built it for small
+business owners and solo builders who want Claude Code to know their business,
+remember corrections, and stay away from the riskiest mistakes. Installing it
+takes a few minutes.
+
+I'm Charlie Rose. I run Charlie Rose Consulting and help small teams start
+using Claude well. If you came here from charlieroseconsulting.com/start,
+this is the setup I point people to first.
+
+## What you get
+
+Five skills and one safety hook.
+
+| Skill | Run it as | What it does |
+|---|---|---|
+| Start here | `/charness:start-here` | Asks you seven short questions about you, your business, your tone and your rules, then writes a `CLAUDE.md` in your project folder. Claude Code reads that file at the start of every session. |
+| Handoff | `/charness:handoff` | At the end of a session, saves a short `HANDOFF.md` with what got done, what is open, and the next steps. Next time, say "pick up where we left off". |
+| Learn | `/charness:learn` | When Claude gets something wrong, this turns your correction into a dated rule in `CLAUDE.md` so the fix carries over to later sessions. |
+| Plain English | `/charness:plain-english` | Rewrites text to drop the usual AI giveaways: buzzwords, filler openers, forced contrasts, slogan endings. |
+| Safe check | `/charness:safe-check` | Before anything that deletes, sends, publishes, deploys or spends, lists exactly what it will touch and whether it can be undone, then waits for your yes. |
+
+You don't always need to type the command. Claude also picks a skill up from
+plain requests such as "set me up", "wrap up for today", "remember this",
+"make this sound human" or "is this safe?".
+
+**The guard hook** runs before Claude reads, edits or runs anything. It
+blocks two things:
+
+- Opening or changing secret files: `.env` files (but `.env.example` is
+  fine), SSH keys and anything in `.ssh/`, `.aws/credentials`, and `.netrc`.
+- Shell commands that are clearly destructive: `rm -rf` on `/`, your home
+  folder or the current folder; a force push to `main` or `master`;
+  formatting or overwriting a disk; and a few others listed at the top of
+  `hooks/guard.sh`.
+
+The guard is narrow on purpose. It catches the worst cases and leaves
+everything else to Claude Code's normal permission prompts. It is a safety
+net and does not replace reading what Claude asks to do.
+
+## Install
+
+You need Claude Code installed and signed in.
+
+1. Open Claude Code in the folder you want to work in.
+2. Add the marketplace, then install the plugin:
+
+   ```
+   /plugin marketplace add charlie-rose-consulting/charness
+   /plugin install charness@charness
+   ```
+
+3. Restart Claude Code (or run `/reload-plugins`), then run
+   `/charness:start-here` and answer the questions.
+
+When it finishes you'll have a `CLAUDE.md` in that folder. Open it and edit
+anything that isn't right. It's a plain text file.
+
+## Remove it
+
+```
+/plugin uninstall charness@charness
+/plugin marketplace remove charness
+```
+
+Uninstalling removes the skills and the guard hook. Files the skills wrote
+in your folders (`CLAUDE.md`, `HANDOFF.md`) stay where they are; delete them
+yourself if you don't want them.
+
+## Check it yourself
+
+The repository includes two scripts you can run from its folder:
+
+- `bash scripts/check.sh` checks that the JSON files parse, every skill has a
+  name and description, the hook script is executable, and nothing in the
+  repository looks like a secret or a stray email address.
+- `bash tests/test-guard.sh` sends sample tool calls to the guard and checks
+  that it blocks and allows the right ones.
+
+The guard uses `jq` or `python3` to read Claude Code's input if either is
+installed, and falls back to plain text matching if neither is.
+
+## Questions and team setups
+
+Questions or problems: open an issue on this repository, or email me at
+charlie@charlieroseconsulting.com.
+
+I also set up teams on a managed platform with shared context and access
+controls. Details are at
+[charlieroseconsulting.com/start](https://charlieroseconsulting.com/start).
+
+## License
+
+MIT. Copyright 2026 Charlie Rose Consulting. See [LICENSE](LICENSE).
